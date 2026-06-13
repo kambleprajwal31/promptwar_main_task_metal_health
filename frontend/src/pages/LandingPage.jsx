@@ -1,5 +1,5 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { EXAM_TYPES, EMERGENCY_RESOURCES } from '../utils/constants';
 import PrimaryButton from '../components/Buttons/PrimaryButton';
 
@@ -51,12 +51,13 @@ const LandingPage = () => {
           <h2 className="text-3xl font-bold text-center text-gray-800 mb-10">
             How It Helps
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
             {[
               { icon: '📝', title: 'Daily Journal', desc: 'Write your thoughts and reflect.' },
               { icon: '😊', title: 'Mood Tracker', desc: 'Monitor your stress and emotions.' },
               { icon: '🤖', title: 'AI Companion', desc: 'Get empathetic, student-friendly support.' },
               { icon: '💡', title: 'Personalized Tips', desc: 'Get tips tailored to your exam prep.' },
+              { icon: '🆘', title: 'Support System', desc: 'Connect with helplines and trusted people.' },
             ].map((feature, i) => (
               <div key={i} className="bg-white p-6 rounded-2xl shadow-md hover:shadow-lg transition-shadow">
                 <div className="text-5xl mb-4">{feature.icon}</div>
