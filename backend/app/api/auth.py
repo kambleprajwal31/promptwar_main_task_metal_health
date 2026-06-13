@@ -4,8 +4,10 @@ from sqlalchemy.orm import Session
 from datetime import timedelta
 from app.core.database import get_db
 from app.core.config import settings
+from app.core.dependencies import get_current_user
+from app.models.user import User
 from app.schemas.user import UserCreate, UserResponse, Token
-from app.services.user_service import create_user, get_user_by_username, get_user_by_email, authenticate_user, create_access_token
+from app.services.user_service import create_user, get_user_by_username, get_user_by_email, authenticate_user, create_access_token, delete_user
 
 router = APIRouter(prefix="", tags=["Authentication"])
 
@@ -35,3 +37,11 @@ def login_for_access_token(form_data: OAuth2PasswordRequestForm = Depends(), db:
         data={"sub": user.username}, expires_delta=access_token_expires
     )
     return {"access_token": access_token, "token_type": "bearer"}
+
+
+@router.delete("/delete-account", status_code=status.HTTP_204_NO_CONTENT)
+def delete_account(db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
+    """Delete user account and all associated data (GDPR-compliant)"""
+    success = delete_user(db, current_user.id)
+    if not success:
+        raise HTTPException(status_code=404, detail="User not found")
